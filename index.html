@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>李老师的课堂 · 敦煌文化驿站</title>
+    <!-- 引入Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- QRCode.js 库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fff9ef;  /* 淡黄基底 */
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: #3b2a1f;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* 敦煌飞天背景图案 (淡雅手绘风格) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" opacity="0.1"><path fill="%23d4a373" d="M400,200 L420,180 L440,200 L420,220 Z M600,100 L620,80 L640,100 L620,120 Z M800,300 L820,280 L840,300 L820,320 Z M300,500 L320,480 L340,500 L320,520 Z M900,600 L920,580 L940,600 L920,620 Z M500,800 L520,780 L540,800 L520,820 Z M700,700 L720,680 L740,700 L720,720 Z M200,900 L220,880 L240,900 L220,920 Z"/><path fill="%23e9b35b" d="M350,350 L370,330 L390,350 L370,370 Z M550,450 L570,430 L590,450 L570,470 Z M750,550 L770,530 L790,550 L770,570 Z M450,750 L470,730 L490,750 L470,770 Z M850,850 L870,830 L890,850 L870,870 Z M250,650 L270,630 L290,650 L270,670 Z M650,950 L670,930 L690,950 L670,970 Z"/><path fill="%23c06c2e" d="M520,220 L540,200 L560,220 L540,240 Z M720,420 L740,400 L760,420 L740,440 Z M320,620 L340,600 L360,620 L340,640 Z M920,820 L940,800 L960,820 L940,840 Z M180,480 L200,460 L220,480 L200,500 Z M820,280 L840,260 L860,280 L840,300 Z"/><circle cx="600" cy="300" r="20" fill="%23d48c54" opacity="0.5"/><path d="M750 150 L800 180 L750 210 L700 180 Z" fill="%23b7682e" opacity="0.4"/><path d="M200 700 L250 730 L200 760 L150 730 Z" fill="%23c77d3c" opacity="0.4"/><path d="M1000 400 L1050 430 L1000 460 L950 430 Z" fill="%23e6a157" opacity="0.4"/><path d="M500 1000 L550 1030 L500 1060 L450 1030 Z" fill="%23dd9b5f" opacity="0.4"/></svg>');
+            background-repeat: repeat;
+            background-size: 180px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主内容层 */
+        .main-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 90px 20px;
+        }
+
+        /* 顶部双语文化栏 设计感 */
+        .culture-banner {
+            background: linear-gradient(115deg, #f1e1bf 0%, #fcebd9 100%);
+            border-radius: 0 0 40px 40px;
+            margin: 0 -20px 20px -20px;
+            padding: 20px 24px 24px;
+            box-shadow: 0 12px 22px -12px rgba(0,0,0,0.1);
+            border-bottom: 2px solid #e0bc8b;
+            text-align: center;
+        }
+        .chinese-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #874e2c;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .chinese-title i {
+            font-size: 1.9rem;
+            color: #b16232;
+        }
+        .eng-sub {
+            font-size: 0.8rem;
+            color: #b57645;
+            margin-top: 8px;
+            font-style: italic;
+            border-top: 1px dashed #e2bc8b;
+            display: inline-block;
+            padding-top: 6px;
+        }
+        .desc-text {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-top: 12px;
+            color: #5e3e24;
+            background: #fff8ed;
+            padding: 10px 16px;
+            border-radius: 60px;
+            display: inline-block;
+            max-width: 90%;
+        }
+
+        /* 网站主标题 */
+        .site-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin: 12px 0 6px 0;
+            color: #b4622a;
+            text-shadow: 2px 2px 0 #fbe6c2;
+            letter-spacing: 1px;
+        }
+        .site-title small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            display: block;
+            color: #a36f42;
+        }
+
+        /* 话题导航栏 中英双语 (主题名称已更新) */
+        .topic-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 25px 0 20px;
+        }
+        .topic-card {
+            flex: 1;
+            min-width: 140px;
+            background: #fff6ea;
+            border-radius: 60px;
+            padding: 12px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #f0dbbc;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+        }
+        .topic-card.active {
+            background: #d6945b;
+            border-color: #b4622a;
+            color: white;
+            box-shadow: 0 8px 16px -6px rgba(185, 97, 38, 0.3);
+        }
+        .topic-card .topic-zh {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .topic-card .topic-en {
+            font-size: 0.65rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        .topic-card.active .topic-zh, .topic-card.active .topic-en {
+            color: white;
+        }
+
+        /* 教师引导横幅 */
+        .teacher-guide {
+            background: #ffe3c9;
+            border-radius: 32px;
+            padding: 10px 16px;
+            margin: 8px 0 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            border-left: 8px solid #d58e4b;
+            color: #7b4a28;
+        }
+        .teacher-guide i {
+            font-size: 1.2rem;
+            color: #c2773a;
+        }
+
+        /* 分享列表区域 */
+        .shares-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        /* 卡片样式 */
+        .post-card {
+            background: #fffef7;
+            border-radius: 36px;
+            padding: 18px 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #f3e3d0;
+        }
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #f0dfce;
+            padding-bottom: 8px;
+        }
+        .teacher-badge {
+            background: #da884c;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .student-badge {
+            background: #e3d2be;
+            color: #785a38;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+        .post-time {
+            font-size: 0.65rem;
+            color: #b2865c;
+            margin-left: auto;
+        }
+        .post-text {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            margin: 10px 0 12px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .media-area {
+            margin: 10px 0 8px;
+        }
+        .post-img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 28px;
+            border: 1px solid #efdecb;
+            object-fit: cover;
+            margin-top: 8px;
+        }
+        .audio-player {
+            background: #f8f0e6;
+            border-radius: 60px;
+            padding: 6px 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        audio {
+            max-width: 180px;
+            height: 36px;
+        }
+        .delete-post {
+            text-align: right;
+            margin-top: 12px;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            font-size: 0.7rem;
+            color: #be8b60;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+        }
+        .delete-btn:active {
+            background: #f5e5d6;
+        }
+
+        /* 发布区 */
+        .publish-panel {
+            background: #fff9ef;
+            border-radius: 44px;
+            padding: 22px 20px;
+            margin-top: 18px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.02), 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f1e1ce;
+        }
+        .publish-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: #b35f2c;
+        }
+        textarea {
+            width: 100%;
+            border: 1px solid #efdecb;
+            border-radius: 32px;
+            padding: 14px 18px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: white;
+            resize: vertical;
+            margin-bottom: 18px;
+        }
+        .media-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .icon-btn {
+            background: #f0e4d4;
+            border: none;
+            border-radius: 60px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            color: #7b583a;
+        }
+        .primary-btn {
+            background: #d58e4b;
+            border: none;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-weight: bold;
+            color: white;
+            width: 100%;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .preview-container {
+            background: #faf0e4;
+            border-radius: 28px;
+            padding: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .preview-img {
+            max-height: 70px;
+            border-radius: 20px;
+        }
+        .remove-media {
+            color: #ac6f3c;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .status-msg {
+            font-size: 0.7rem;
+            color: #b98556;
+            margin-top: 10px;
+        }
+
+        /* 二维码区域 - 增强提示 */
+        .qr-area {
+            background: #fffbee;
+            border-radius: 32px;
+            padding: 16px;
+            margin: 25px 0 15px;
+            text-align: center;
+            border: 1px solid #eedbc8;
+        }
+        .qr-title {
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        #qrcode {
+            display: inline-flex;
+            justify-content: center;
+            background: white;
+            padding: 8px;
+            border-radius: 20px;
+        }
+        .qr-note {
+            font-size: 0.7rem;
+            color: #b67a48;
+            margin-top: 8px;
+            background: #fdf4e8;
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 40px;
+            line-height: 1.4;
+        }
+        .qr-note i {
+            margin-right: 4px;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #c2946b;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 550px) {
+            .topic-card .topic-zh { font-size: 0.75rem; }
+            .topic-card .topic-en { font-size: 0.55rem; }
+            .site-title { font-size: 1.6rem; }
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<div class="main-wrapper">
+    <!-- 顶部双语文化栏 -->
+    <div class="culture-banner">
+        <div class="chinese-title">
+            <i class="fas fa-landmark"></i> 敦煌 · 丝路华章
+            <i class="fas fa-palette"></i>
+        </div>
+        <div class="eng-sub">Dunhuang · The Grandeur of the Silk Road | A Living Heritage</div>
+        <div class="desc-text">
+            📜 千年壁画，东西交融 | Thousand-year-old murals, East meets West <br>
+            ✨ 聆听历史的回响，共话文明保护与传承 ✨
+        </div>
+    </div>
+
+    <div class="site-title">
+        李老师的课堂 <small>Master Li's Classroom</small>
+    </div>
+
+    <!-- 话题导航栏 (中英双语，主题名称已更新) -->
+    <div class="topic-nav" id="topicNav">
+        <div class="topic-card" data-topic="0">
+            <div class="topic-zh">🏛️ 全球文化遗产保护案例</div>
+            <div class="topic-en">Global Heritage Protection</div>
+        </div>
+        <div class="topic-card" data-topic="1">
+            <div class="topic-zh">🎨 敦煌壁画色彩/感受</div>
+            <div class="topic-en">Dunhuang Murals · Color & Feelings</div>
+        </div>
+        <div class="topic-card" data-topic="2">
+            <div class="topic-zh">📖 莫高窟知识探索</div>
+            <div class="topic-en">Mogao Grottoes Exploration</div>
+        </div>
+    </div>
+
+    <!-- 教师引导语 动态话题提示 -->
+    <div class="teacher-guide" id="teacherHint">
+        <i class="fas fa-chalkboard-user"></i>
+        <span>✨ 李老师寄语：每个话题下都有我的示范分享，欢迎大家用文字、语音或图片，一起交流敦煌之美 ✨</span>
+    </div>
+
+    <!-- 动态分享列表区域 -->
+    <div id="sharesContainer" class="shares-feed"></div>
+
+    <!-- 发布区 -->
+    <div class="publish-panel">
+        <div class="publish-title"><i class="fas fa-feather-alt"></i> 分享你的敦煌之声</div>
+        <textarea id="postText" rows="2" placeholder="写下你的观点、感悟或问题... (支持文字、语音、图片)"></textarea>
+        <div class="media-buttons">
+            <button id="recordBtn" class="icon-btn"><i class="fas fa-microphone"></i> 开始录音</button>
+            <button id="stopRecordBtn" class="icon-btn" disabled><i class="fas fa-stop"></i> 停止</button>
+            <label class="icon-btn" style="display:inline-block;">
+                <i class="fas fa-image"></i> 上传照片 <input type="file" id="uploadImg" accept="image/*" style="display:none;">
+            </label>
+        </div>
+        <div id="mediaPreviewArea" class="preview-container" style="display: none;"></div>
+        <button id="publishPostBtn" class="primary-btn"><i class="fas fa-paper-plane"></i> 发表分享</button>
+        <div id="publishMsg" class="status-msg"></div>
+    </div>
+
+    <!-- 二维码区域 - 新增中英文详细提示 -->
+    <div class="qr-area">
+        <div class="qr-title"><i class="fas fa-qrcode"></i> 手机扫码 · 加入课堂交流</div>
+        <div id="qrcode"></div>
+        <div class="qr-note">
+            <i class="fas fa-mobile-alt"></i> 请使用手机浏览器扫码访问。<br>
+            ⚠️ 微信内可能受限，建议使用系统相机或 Safari/Chrome 扫码。<br>
+            📌 If the page is opened locally (file://), QR code will not work. Please deploy to a web server first.
+        </div>
+        <div class="footer-note">扫码访问「李老师的课堂」，分享你的敦煌感悟</div>
+    </div>
+    <div class="footer-note">🎓 所有分享仅保存在本设备，教师示范永久可见，欢迎自由交流</div>
+</div>
+
+<script>
+    // ---------- 数据结构 ----------
+    // 三个话题 topics[0~2] (主题名称已更新)
+    let topicsData = [
+        {   // 话题0: 全球文化遗产保护案例
+            name: "全球文化遗产保护案例",
+            posts: []
+        },
+        {   // 话题1: 敦煌壁画色彩/感受
+            name: "敦煌壁画色彩/感受",
+            posts: []
+        },
+        {   // 话题2: 莫高窟知识探索
+            name: "莫高窟知识探索",
+            posts: []
+        }
+    ];
+
+    let currentTopic = 0;      // 0,1,2
+    // 待发布媒体
+    let pendingAudioBase64 = null;
+    let pendingImageBase64 = null;
+    let tempAudioBlob = null;
+    // 录音相关
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let streamObj = null;
+
+    // DOM 元素
+    const sharesContainer = document.getElementById('sharesContainer');
+    const postTextarea = document.getElementById('postText');
+    const recordBtn = document.getElementById('recordBtn');
+    const stopRecordBtn = document.getElementById('stopRecordBtn');
+    const uploadImgInput = document.getElementById('uploadImg');
+    const mediaPreviewDiv = document.getElementById('mediaPreviewArea');
+    const publishPostBtn = document.getElementById('publishPostBtn');
+    const publishMsgSpan = document.getElementById('publishMsg');
+
+    // ---------- 教师预设内容（每个话题仅一条，无图片）----------
+    function initializeTeacherPosts() {
+        // 话题0: 全球文化遗产保护案例
+        topicsData[0].posts = topicsData[0].posts.filter(p => !p.isTeacher);
+        topicsData[0].posts.unshift({
+            id: "teacher_0",
+            text: "中国敦煌莫高窟的保护案例——「数字敦煌」项目，利用高精度扫描与VR技术让千年壁画永续留存，并向全球开放。",
+            audioBase64: null,
+            imageBase64: null,
+            timestamp: "2025-03-01 10:30",
+            isTeacher: true,
+            nickname: "李老师"
+        });
+        // 话题1: 敦煌壁画色彩/感受
+        topicsData[1].posts = topicsData[1].posts.filter(p => !p.isTeacher);
+        topicsData[1].posts.unshift({
+            id: "teacher_1",
+            text: "莫高窟第 217 窟（盛唐）的青绿山水壁画，色彩以石绿、石青为主，把盛唐的春天和自然的美好，永远留在了石壁上。",
+            audioBase64: null,
+            imageBase64: null,
+            timestamp: "2025-03-02 14:20",
+            isTeacher: true,
+            nickname: "李老师"
+        });
+        // 话题2: 莫高窟知识探索
+        topicsData[2].posts = topicsData[2].posts.filter(p => !p.isTeacher);
+        topicsData[2].posts.unshift({
+            id: "teacher_2",
+            text: "敦煌有份最早的星图，数了一千多颗星，还把星星连成了我们熟悉的星座图案，你们猜一猜古人是怎么给星星‘画图’的？",
+            audioBase64: null,
+            imageBase64: null,
+            timestamp: "2025-03-03 09:45",
+            isTeacher: true,
+            nickname: "李老师"
+        });
+    }
+
+    // 存储到localStorage
+    function saveData() {
+        localStorage.setItem('dunhuang_teacher_classroom', JSON.stringify(topicsData));
+    }
+
+    function loadData() {
+        const stored = localStorage.getItem('dunhuang_teacher_classroom');
+        if(stored) {
+            try {
+                const parsed = JSON.parse(stored);
+                if(parsed && Array.isArray(parsed) && parsed.length === 3) {
+                    topicsData = parsed;
+                    // 确保每个话题posts存在
+                    for(let i=0;i<3;i++) if(!topicsData[i].posts) topicsData[i].posts = [];
+                    // 检查每个话题是否还有教师示范（且仅保留一条，无图）
+                    let needRefill = false;
+                    for(let i=0;i<3;i++) {
+                        const teacherPosts = topicsData[i].posts.filter(p => p.isTeacher === true);
+                        if(teacherPosts.length !== 1) needRefill = true;
+                        else {
+                            // 确保教师帖子没有图片
+                            if(teacherPosts[0].imageBase64) {
+                                teacherPosts[0].imageBase64 = null;
+                                needRefill = true;
+                            }
+                        }
+                    }
+                    if(needRefill) {
+                        initializeTeacherPosts();
+                        saveData();
+                    }
+                } else {
+                    initializeTeacherPosts();
+                    saveData();
+                }
+            } catch(e) { console.warn(e); initializeTeacherPosts(); saveData(); }
+        } else {
+            initializeTeacherPosts();
+            saveData();
+        }
+        // 排序：教师帖子始终置顶，学生帖子按时间倒序（新发在前）
+        for(let i=0;i<3;i++) {
+            // 分离教师和学生
+            const teacher = topicsData[i].posts.filter(p => p.isTeacher);
+            const students = topicsData[i].posts.filter(p => !p.isTeacher);
+            students.sort((a,b) => (b.timestamp || '').localeCompare(a.timestamp || '')); // 新帖在前
+            topicsData[i].posts = [...teacher, ...students];
+        }
+        saveData();
+    }
+
+    // 渲染当前话题列表 (教师置顶)
+    function renderCurrentTopic() {
+        const posts = topicsData[currentTopic].posts || [];
+        if(posts.length === 0) {
+            sharesContainer.innerHTML = `<div style="background:#fcf2e4; border-radius:32px; padding:32px; text-align:center;">🌟 暂无分享，成为第一个发表见解的同学吧 🌟</div>`;
+            return;
+        }
+        sharesContainer.innerHTML = posts.map(post => `
+            <div class="post-card" data-id="${post.id}">
+                <div class="post-header">
+                    ${post.isTeacher ? 
+                        `<span class="teacher-badge"><i class="fas fa-chalkboard"></i> 李老师 · 示范</span>` : 
+                        `<span class="student-badge"><i class="fas fa-user-graduate"></i> 同学分享</span>`
+                    }
+                    <span class="post-time"><i class="far fa-clock"></i> ${post.timestamp || '刚刚'}</span>
+                </div>
+                ${post.text ? `<div class="post-text">${escapeHtml(post.text)}</div>` : ''}
+                <div class="media-area">
+                    ${post.audioBase64 ? `<div class="audio-player"><audio controls src="${post.audioBase64}"></audio> <i class="fas fa-headphones"></i> 语音留言</div>` : ''}
+                    ${post.imageBase64 ? `<img class="post-img" src="${post.imageBase64}" alt="分享图片" loading="lazy">` : ''}
+                </div>
+                ${!post.isTeacher ? `<div class="delete-post"><button class="delete-btn" data-id="${post.id}"><i class="fas fa-trash-alt"></i> 删除</button></div>` : ''}
+            </div>
+        `).join('');
+        // 绑定删除事件（仅学生可删）
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = btn.getAttribute('data-id');
+                deletePostById(id);
+            });
+        });
+    }
+
+    function escapeHtml(str) { 
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m){
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function deletePostById(id) {
+        const posts = topicsData[currentTopic].posts;
+        const index = posts.findIndex(p => p.id == id && !p.isTeacher);
+        if(index !== -1) {
+            posts.splice(index, 1);
+            saveData();
+            renderCurrentTopic();
+            showStatus('已删除你的分享', 1200);
+        }
+    }
+
+    function showStatus(msg, time=1500) {
+        publishMsgSpan.innerText = msg;
+        setTimeout(() => { if(publishMsgSpan.innerText === msg) publishMsgSpan.innerText = ''; }, time);
+    }
+
+    // 发布新分享 (学生)
+    function publishStudentPost() {
+        const text = postTextarea.value.trim();
+        if(!text && !pendingAudioBase64 && !pendingImageBase64) {
+            showStatus('请至少输入文字、录音或上传图片', 1500);
+            return;
+        }
+        const newPost = {
+            id: Date.now() + "_" + Math.random(),
+            text: text || '',
+            audioBase64: pendingAudioBase64,
+            imageBase64: pendingImageBase64,
+            timestamp: new Date().toLocaleString(),
+            isTeacher: false,
+            nickname: "同学"
+        };
+        // 添加到当前话题，教师帖子始终在最前，学生帖子按时间倒序
+        topicsData[currentTopic].posts.push(newPost);
+        // 重新排序：教师在上，学生按时间倒序
+        const teacher = topicsData[currentTopic].posts.filter(p => p.isTeacher);
+        const students = topicsData[currentTopic].posts.filter(p => !p.isTeacher);
+        students.sort((a,b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+        topicsData[currentTopic].posts = [...teacher, ...students];
+        saveData();
+        renderCurrentTopic();
+        // 清空表单
+        postTextarea.value = '';
+        clearPendingMedia();
+        showStatus('分享发布成功！李老师为你点赞', 1500);
+    }
+
+    function clearPendingMedia() {
+        if(tempAudioBlob) URL.revokeObjectURL(tempAudioBlob);
+        pendingAudioBase64 = null;
+        pendingImageBase64 = null;
+        tempAudioBlob = null;
+        updatePreviewUI();
+    }
+
+    function updatePreviewUI() {
+        mediaPreviewDiv.style.display = 'none';
+        mediaPreviewDiv.innerHTML = '';
+        let hasMedia = false;
+        if(pendingAudioBase64) {
+            hasMedia = true;
+            const audioBlock = document.createElement('div');
+            audioBlock.style.display = 'flex'; audioBlock.style.gap='10px'; audioBlock.style.alignItems='center';
+            audioBlock.innerHTML = `<i class="fas fa-microphone-alt"></i><audio controls src="${pendingAudioBase64}" style="height:32px;"></audio><span class="remove-media" id="clearAudioBtn">移除录音</span>`;
+            mediaPreviewDiv.appendChild(audioBlock);
+        }
+        if(pendingImageBase64) {
+            hasMedia = true;
+            const imgBlock = document.createElement('div');
+            imgBlock.style.display = 'flex'; imgBlock.style.gap='12px'; imgBlock.style.alignItems='center'; imgBlock.style.flexWrap='wrap';
+            imgBlock.innerHTML = `<img class="preview-img" src="${pendingImageBase64}"><span class="remove-media" id="clearImgBtn">移除图片</span>`;
+            mediaPreviewDiv.appendChild(imgBlock);
+        }
+        if(hasMedia) {
+            mediaPreviewDiv.style.display = 'flex';
+            document.getElementById('clearAudioBtn')?.addEventListener('click', () => { pendingAudioBase64 = null; updatePreviewUI(); });
+            document.getElementById('clearImgBtn')?.addEventListener('click', () => { pendingImageBase64 = null; updatePreviewUI(); });
+        } else {
+            mediaPreviewDiv.style.display = 'none';
+        }
+    }
+
+    // 录音逻辑
+    async function startRecording() {
+        if(isRecording) return;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            streamObj = stream;
+            mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => { if(e.data.size>0) audioChunks.push(e.data); };
+            mediaRecorder.onstop = async () => {
+                const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                if(blob.size > 0) {
+                    const base64 = await blobToBase64(blob);
+                    pendingAudioBase64 = base64;
+                    tempAudioBlob = blob;
+                    updatePreviewUI();
+                    showStatus('录音完成，可发布', 1000);
+                }
+                if(streamObj) streamObj.getTracks().forEach(t => t.stop());
+                streamObj = null;
+                isRecording = false;
+                recordBtn.disabled = false;
+                stopRecordBtn.disabled = true;
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            recordBtn.disabled = true;
+            stopRecordBtn.disabled = false;
+            showStatus('🎙️ 录音中... 点击停止', 2000);
+        } catch(e) { showStatus('无法获取麦克风权限', 2000); recordBtn.disabled=false; }
+    }
+    function stopRecording() { if(mediaRecorder && isRecording) mediaRecorder.stop(); }
+    function blobToBase64(blob) { return new Promise((resolve) => { const r=new FileReader(); r.onloadend=()=>resolve(r.result); r.readAsDataURL(blob); }); }
+
+    // 图片上传
+    function handleImage(file) {
+        if(!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w=img.width, h=img.height;
+                const max=700;
+                if(w>max) { h = h * (max/w); w = max; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img,0,0,w,h);
+                const compressed = canvas.toDataURL('image/jpeg',0.8);
+                pendingImageBase64 = compressed;
+                updatePreviewUI();
+                showStatus('图片已添加', 1000);
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    // 切换话题
+    function switchTopic(topicIdx) {
+        currentTopic = topicIdx;
+        document.querySelectorAll('.topic-card').forEach((card, idx) => {
+            if(idx == topicIdx) card.classList.add('active');
+            else card.classList.remove('active');
+        });
+        renderCurrentTopic();
+        clearPendingMedia();
+        postTextarea.value = '';
+    }
+
+    // 二维码生成（增加判断和提示）
+    function generateQR() {
+        const qrDiv = document.getElementById('qrcode');
+        qrDiv.innerHTML = '';
+        let url = window.location.href;
+        if(url.startsWith('file://')) { 
+            qrDiv.innerHTML = '<div style="padding:8px;color:#b16232;">⚠️ 当前以本地文件打开，二维码无法访问。<br>请将网页部署到 Web 服务器后扫码。</div>'; 
+            return;
+        }
+        try {
+            new QRCode(qrDiv, { text: url, width: 130, height: 130, colorDark: "#a55d2a", colorLight: "#fffcf0", correctLevel: QRCode.CorrectLevel.M });
+        } catch(e) {
+            qrDiv.innerHTML = '<div>二维码生成失败</div>';
+        }
+    }
+
+    function bindEvents() {
+        document.querySelectorAll('.topic-card').forEach((card, idx) => {
+            card.addEventListener('click', () => switchTopic(idx));
+        });
+        recordBtn.addEventListener('click', startRecording);
+        stopRecordBtn.addEventListener('click', stopRecording);
+        uploadImgInput.addEventListener('change', (e) => { if(e.target.files[0]) handleImage(e.target.files[0]); uploadImgInput.value=''; });
+        publishPostBtn.addEventListener('click', publishStudentPost);
+        document.querySelector('label.icon-btn')?.addEventListener('click', () => uploadImgInput.click());
+    }
+
+    // 初始化
+    loadData();
+    bindEvents();
+    switchTopic(0);
+    generateQR();
+</script>
+</body>
+</html>
